@@ -1,167 +1,230 @@
-/*
- * Lily58 ZMK v19.3.1 - source: Lily58_v19_tilde_first.html
- * Builder hardware: nice_nano@2.0.0 + lily58_left/lily58_right
- * 6 user layers + 2 internal one-shot Shift overlays. English and Russian.
- * One-shot Shift survives Space through a macro that re-arms the overlay.
- * CTRL/GUI home-row HOLD: activates SHORT overlay with English HID letters.
- * On RU, shortcut holds NEVER switch the OS language (no Alt+Shift).
- * IMPORTANT: generated source is not a compiled, hardware-tested UF2.
+/* Lily58 — Night + 11100_FWL (mirrored LWF_00111)
+ * Final B.2 + Caps Word + full shortcut overlay
+ * US English / standard Russian, host language toggle = Left Alt+Shift.
+ * Controller assumed nice!nano v2; source, not a compiled UF2.
  */
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/modifiers.h>
-
+#include <dt-bindings/zmk/bt.h>
 #define EN 0
 #define RU 1
-#define NUM 2
-#define NAV 3
-#define SHORT 4
-#define GAME 5
-#define OSE 6
-#define OSR 7
-
+#define OSE 2
+#define OSR 3
+#define CWEN 4
+#define CWRU 5
+#define SHORT_LGUI 6
+#define SHORT_LALT 7
+#define SHORT_LCTRL 8
+#define SHORT_RCTRL 9
+#define SHORT_RALT 10
+#define SHORT_RGUI 11
+#define NAV 12
+#define NUM 13
+#define GAME 14
+#define BT 15
 #define LHS 0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38 39 40 41 42 50 51 52 53
 #define RHS 6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 43 44 45 46 47 48 49 54 55 56 57
-
-/* Release at next pressed key. Space re-arms the one-shot layer. */
 &sl { quick-release; release-after-ms = <60000>; };
-
 / {
     behaviors {
-        hml: hml { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
-            bindings = <&kp>, <&kp>; flavor = "balanced"; tapping-term-ms = <280>;
-            quick-tap-ms = <150>; require-prior-idle-ms = <125>;
-            hold-trigger-on-release; hold-trigger-key-positions = <RHS>; };
-        hmr: hmr { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
-            bindings = <&kp>, <&kp>; flavor = "balanced"; tapping-term-ms = <280>;
-            quick-tap-ms = <150>; require-prior-idle-ms = <125>;
-            hold-trigger-on-release; hold-trigger-key-positions = <LHS>; };
-        hml_short_gui: hml_short_gui { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
-            bindings = <&sc_en_gui>, <&kp>; flavor = "balanced"; tapping-term-ms = <280>;
-            quick-tap-ms = <150>; require-prior-idle-ms = <125>;
-            hold-trigger-on-release; hold-trigger-key-positions = <RHS>; };
-        hml_short_ctrl: hml_short_ctrl { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
-            bindings = <&sc_en_ctrl>, <&kp>; flavor = "balanced"; tapping-term-ms = <280>;
-            quick-tap-ms = <150>; require-prior-idle-ms = <125>;
-            hold-trigger-on-release; hold-trigger-key-positions = <RHS>; };
-        hmr_short_gui: hmr_short_gui { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
-            bindings = <&sc_en_gui>, <&kp>; flavor = "balanced"; tapping-term-ms = <280>;
-            quick-tap-ms = <150>; require-prior-idle-ms = <125>;
-            hold-trigger-on-release; hold-trigger-key-positions = <LHS>; };
-        hmr_short_ctrl: hmr_short_ctrl { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
-            bindings = <&sc_en_ctrl>, <&kp>; flavor = "balanced"; tapping-term-ms = <280>;
-            quick-tap-ms = <150>; require-prior-idle-ms = <125>;
-            hold-trigger-on-release; hold-trigger-key-positions = <LHS>; };
-        hml_ru_gui: hml_ru_gui { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
-            bindings = <&sc_ru_gui>, <&kp>; flavor = "balanced"; tapping-term-ms = <280>;
-            quick-tap-ms = <150>; require-prior-idle-ms = <125>;
-            hold-trigger-on-release; hold-trigger-key-positions = <RHS>; };
-        hml_ru_ctrl: hml_ru_ctrl { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
-            bindings = <&sc_ru_ctrl>, <&kp>; flavor = "balanced"; tapping-term-ms = <280>;
-            quick-tap-ms = <150>; require-prior-idle-ms = <125>;
-            hold-trigger-on-release; hold-trigger-key-positions = <RHS>; };
-        hmr_ru_gui: hmr_ru_gui { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
-            bindings = <&sc_ru_gui>, <&kp>; flavor = "balanced"; tapping-term-ms = <280>;
-            quick-tap-ms = <150>; require-prior-idle-ms = <125>;
-            hold-trigger-on-release; hold-trigger-key-positions = <LHS>; };
-        hmr_ru_ctrl: hmr_ru_ctrl { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
-            bindings = <&sc_ru_ctrl>, <&kp>; flavor = "balanced"; tapping-term-ms = <280>;
-            quick-tap-ms = <150>; require-prior-idle-ms = <125>;
-            hold-trigger-on-release; hold-trigger-key-positions = <LHS>; };
-        bang_en: bang_en { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N1)>, <&bang_not_en>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        bang_ru: bang_ru { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N1)>, <&bang_not_ru>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        question_en: question_en { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(FSLH)>, <&kp LS(FSLH)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        double_quote_en: double_quote_en { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(SQT)>, <&kp LS(SQT)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        paren_lt_en: paren_lt_en { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N9)>, <&kp LS(COMMA)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        paren_gt_en: paren_gt_en { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N0)>, <&kp LS(DOT)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        paren_lt_ru: paren_lt_ru { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N9)>, <&us_lt>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        paren_gt_ru: paren_gt_ru { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N0)>, <&us_gt>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        arrow_en: arrow_en { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp MINUS>, <&arrow_macro_en>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        arrow_ru: arrow_ru { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp MINUS>, <&arrow_macro_ru>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        comma_en: comma_en { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp COMMA>, <&kp COMMA>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        period_en: period_en { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp DOT>, <&kp DOT>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        comma_ru: comma_ru { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(FSLH)>, <&kp LS(FSLH)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        period_ru: period_ru { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp FSLH>, <&kp FSLH>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        slash_en: slash_en { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp FSLH>, <&kp BSLH>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        slash_ru: slash_ru { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(BSLH)>, <&kp BSLH>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        amp_caret: amp_caret { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N7)>, <&kp LS(N6)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        star_pct: star_pct { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N8)>, <&kp LS(N5)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        hash_at: hash_at { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N3)>, <&kp LS(N2)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        tilde_grave: tilde_grave { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(GRAVE)>, <&kp GRAVE>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        brace_lbkt: brace_lbkt { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(LBKT)>, <&kp LBKT>; mods = <(MOD_LSFT | MOD_RSFT)>; };
-        brace_rbkt: brace_rbkt { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(RBKT)>, <&kp RBKT>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        hml: hml { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>; bindings = <&kp>, <&kp>; flavor = "balanced"; tapping-term-ms = <280>; quick-tap-ms = <150>; require-prior-idle-ms = <125>; hold-trigger-on-release; hold-trigger-key-positions = <RHS>; };
+        hmr: hmr { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>; bindings = <&kp>, <&kp>; flavor = "balanced"; tapping-term-ms = <280>; quick-tap-ms = <150>; require-prior-idle-ms = <125>; hold-trigger-on-release; hold-trigger-key-positions = <LHS>; };
+        hm_lgui: hm_lgui { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>; bindings = <&sc_lgui>, <&kp>; flavor = "balanced"; tapping-term-ms = <280>; quick-tap-ms = <150>; require-prior-idle-ms = <125>; hold-trigger-on-release; hold-trigger-key-positions = <RHS>; };
+        hm_lalt: hm_lalt { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>; bindings = <&sc_lalt>, <&kp>; flavor = "balanced"; tapping-term-ms = <280>; quick-tap-ms = <150>; require-prior-idle-ms = <125>; hold-trigger-on-release; hold-trigger-key-positions = <RHS>; };
+        hm_lctrl: hm_lctrl { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>; bindings = <&sc_lctrl>, <&kp>; flavor = "balanced"; tapping-term-ms = <280>; quick-tap-ms = <150>; require-prior-idle-ms = <125>; hold-trigger-on-release; hold-trigger-key-positions = <RHS>; };
+        hm_rctrl: hm_rctrl { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>; bindings = <&sc_rctrl>, <&kp>; flavor = "balanced"; tapping-term-ms = <280>; quick-tap-ms = <150>; require-prior-idle-ms = <125>; hold-trigger-on-release; hold-trigger-key-positions = <LHS>; };
+        hm_ralt: hm_ralt { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>; bindings = <&sc_ralt>, <&kp>; flavor = "balanced"; tapping-term-ms = <280>; quick-tap-ms = <150>; require-prior-idle-ms = <125>; hold-trigger-on-release; hold-trigger-key-positions = <LHS>; };
+        hm_rgui: hm_rgui { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>; bindings = <&sc_rgui>, <&kp>; flavor = "balanced"; tapping-term-ms = <280>; quick-tap-ms = <150>; require-prior-idle-ms = <125>; hold-trigger-on-release; hold-trigger-key-positions = <LHS>; };
+        m_en_0_0: m_en_0_0 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N1)>, <&bang_not_en>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_0_1: m_en_0_1 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(SQT)>, <&kp LS(SQT)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_0_2: m_en_0_2 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(MINUS)>, <&kp LS(MINUS)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_0_3: m_en_0_3 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp COMMA>, <&kp COMMA>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_0_4: m_en_0_4 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N9)>, <&kp LS(COMMA)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_0_5: m_en_0_5 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(SEMI)>, <&kp LS(SEMI)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_0_6: m_en_0_6 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp MINUS>, <&arrow_en>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_0_7: m_en_0_7 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N0)>, <&kp LS(DOT)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_0_8: m_en_0_8 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp DOT>, <&kp DOT>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_0_9: m_en_0_9 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp FSLH>, <&kp BSLH>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_0_10: m_en_0_10 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp EQUAL>, <&kp EQUAL>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_0_11: m_en_0_11 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N8)>, <&kp LS(N8)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_1_10: m_en_1_10 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N7)>, <&kp LS(N6)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_1_11: m_en_1_11 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(FSLH)>, <&kp LS(FSLH)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_2_0: m_en_2_0 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(BSLH)>, <&kp LS(BSLH)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_2_11: m_en_2_11 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(GRAVE)>, <&kp GRAVE>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_3_6: m_en_3_6 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp SEMI>, <&kp SEMI>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_3_7: m_en_3_7 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(EQUAL)>, <&kp LS(EQUAL)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_3_8: m_en_3_8 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp SQT>, <&kp SQT>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_3_10: m_en_3_10 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(LBKT)>, <&kp LBKT>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_3_11: m_en_3_11 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(RBKT)>, <&kp RBKT>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_3_12: m_en_3_12 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N3)>, <&kp LS(N2)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_en_3_13: m_en_3_13 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N4)>, <&kp LS(N5)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_ru_0_0: m_ru_0_0 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N1)>, <&bang_not_ru>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_ru_0_1: m_ru_0_1 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N2)>, <&kp LS(N2)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_ru_0_2: m_ru_0_2 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(MINUS)>, <&kp LS(MINUS)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_ru_0_3: m_ru_0_3 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(FSLH)>, <&kp LS(FSLH)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_ru_0_4: m_ru_0_4 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N9)>, <&ru_us_60>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_ru_0_5: m_ru_0_5 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N6)>, <&kp LS(N6)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_ru_0_6: m_ru_0_6 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp MINUS>, <&arrow_ru>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_ru_0_7: m_ru_0_7 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N0)>, <&ru_us_62>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_ru_0_8: m_ru_0_8 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp FSLH>, <&kp FSLH>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_ru_0_9: m_ru_0_9 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(BSLH)>, <&kp BSLH>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_ru_0_10: m_ru_0_10 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp EQUAL>, <&kp EQUAL>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_ru_0_11: m_ru_0_11 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N8)>, <&kp LS(N8)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_ru_1_11: m_ru_1_11 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N7)>, <&kp LS(N7)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_ru_3_6: m_ru_3_6 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(N4)>, <&kp LS(N4)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_ru_3_7: m_ru_3_7 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&kp LS(EQUAL)>, <&kp LS(EQUAL)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
+        m_ru_3_13: m_ru_3_13 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; bindings = <&ru_us_36>, <&kp LS(N5)>; mods = <(MOD_LSFT | MOD_RSFT)>; };
     };
     macros {
-        os_toggle: os_toggle { compatible = "zmk,behavior-macro";
-            #binding-cells = <0>; wait-ms = <80>; tap-ms = <35>;
-            bindings = <&macro_press &kp LALT &kp LSHFT>, <&macro_release &kp LSHFT &kp LALT>; };
-        to_ru: to_ru { compatible = "zmk,behavior-macro";
-            #binding-cells = <0>; wait-ms = <90>; tap-ms = <25>;
-            bindings = <&os_toggle &to RU>; };
-        to_en: to_en { compatible = "zmk,behavior-macro";
-            #binding-cells = <0>; wait-ms = <90>; tap-ms = <25>;
-            bindings = <&os_toggle &to EN>; };
-        sp_plain: sp_plain { compatible = "zmk,behavior-macro";
-            #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>;
-            bindings = <&kp SPACE>; };
-        sp_keep_en: sp_keep_en { compatible = "zmk,behavior-macro";
-            #binding-cells = <0>; wait-ms = <30>; tap-ms = <25>;
-            bindings = <&kp SPACE>, <&sl OSE>; };
-        sp_keep_ru: sp_keep_ru { compatible = "zmk,behavior-macro";
-            #binding-cells = <0>; wait-ms = <30>; tap-ms = <25>;
-            bindings = <&kp SPACE>, <&sl OSR>; };
-        bang_not_en: bang_not_en { compatible = "zmk,behavior-macro";
-            #binding-cells = <0>; wait-ms = <20>; tap-ms = <25>;
-            bindings = <&kp LS(N1) &kp EQUAL>; };
-        bang_not_ru: bang_not_ru { compatible = "zmk,behavior-macro";
-            #binding-cells = <0>; wait-ms = <20>; tap-ms = <25>;
-            bindings = <&kp LS(N1) &kp EQUAL>; };
-        arrow_macro_en: arrow_macro_en { compatible = "zmk,behavior-macro";
-            #binding-cells = <0>; wait-ms = <20>; tap-ms = <25>;
-            bindings = <&kp MINUS &kp LS(DOT)>; };
-        arrow_macro_ru: arrow_macro_ru { compatible = "zmk,behavior-macro";
-            #binding-cells = <0>; wait-ms = <90>; tap-ms = <25>;
-            bindings = <&kp MINUS &us_gt>; };
-        us_lt: us_lt { compatible = "zmk,behavior-macro";
-            #binding-cells = <0>; wait-ms = <90>; tap-ms = <35>;
-            bindings = <&os_toggle &kp LS(COMMA) &os_toggle>; };
-        us_gt: us_gt { compatible = "zmk,behavior-macro";
-            #binding-cells = <0>; wait-ms = <90>; tap-ms = <35>;
-            bindings = <&os_toggle &kp LS(DOT) &os_toggle>; };
-        sc_en_ctrl: sc_en_ctrl { compatible = "zmk,behavior-macro";
-            #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>;
-            bindings = <&macro_press &mo SHORT &kp LCTRL>, <&macro_pause_for_release>, <&macro_release &mo SHORT &kp LCTRL>; };
-        sc_en_gui: sc_en_gui { compatible = "zmk,behavior-macro";
-            #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>;
-            bindings = <&macro_press &mo SHORT &kp LGUI>, <&macro_pause_for_release>, <&macro_release &mo SHORT &kp LGUI>; };
-        sc_ru_ctrl: sc_ru_ctrl { compatible = "zmk,behavior-macro";
-            #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>;
-            bindings = <&macro_press &mo SHORT &kp LCTRL>, <&macro_pause_for_release>, <&macro_release &mo SHORT &kp LCTRL>; };
-        sc_ru_gui: sc_ru_gui { compatible = "zmk,behavior-macro";
-            #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>;
-            bindings = <&macro_press &mo SHORT &kp LGUI>, <&macro_pause_for_release>, <&macro_release &mo SHORT &kp LGUI>; };
+        sc_lgui: sc_lgui { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&macro_press &mo SHORT_LGUI &kp LGUI>, <&macro_pause_for_release>, <&macro_release &kp LGUI &mo SHORT_LGUI>; };
+        sc_lalt: sc_lalt { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&macro_press &mo SHORT_LALT &kp LALT>, <&macro_pause_for_release>, <&macro_release &kp LALT &mo SHORT_LALT>; };
+        sc_lctrl: sc_lctrl { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&macro_press &mo SHORT_LCTRL &kp LCTRL>, <&macro_pause_for_release>, <&macro_release &kp LCTRL &mo SHORT_LCTRL>; };
+        sc_rctrl: sc_rctrl { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&macro_press &mo SHORT_RCTRL &kp RCTRL>, <&macro_pause_for_release>, <&macro_release &kp RCTRL &mo SHORT_RCTRL>; };
+        sc_ralt: sc_ralt { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&macro_press &mo SHORT_RALT &kp RALT>, <&macro_pause_for_release>, <&macro_release &kp RALT &mo SHORT_RALT>; };
+        sc_rgui: sc_rgui { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&macro_press &mo SHORT_RGUI &kp RGUI>, <&macro_pause_for_release>, <&macro_release &kp RGUI &mo SHORT_RGUI>; };
+        to_ru: to_ru { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <90>; tap-ms = <25>; bindings = <&macro_press &kp LALT &kp LSHFT>, <&macro_release &kp LSHFT &kp LALT>, <&macro_tap &to RU>; };
+        to_en: to_en { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <90>; tap-ms = <25>; bindings = <&macro_press &kp LALT &kp LSHFT>, <&macro_release &kp LSHFT &kp LALT>, <&macro_tap &to EN>; };
+        sp_keep_en: sp_keep_en { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <30>; tap-ms = <25>; bindings = <&kp SPACE>, <&sl OSE>; };
+        sp_keep_ru: sp_keep_ru { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <30>; tap-ms = <25>; bindings = <&kp SPACE>, <&sl OSR>; };
+        bang_not_en: bang_not_en { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <20>; tap-ms = <25>; bindings = <&kp LS(N1) &kp EQUAL>; };
+        arrow_en: arrow_en { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <20>; tap-ms = <25>; bindings = <&kp MINUS &kp LS(DOT)>; };
+        cw_exit_en_0_0: cw_exit_en_0_0 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_0_0>; };
+        cw_exit_en_0_1: cw_exit_en_0_1 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_0_1>; };
+        cw_exit_en_0_3: cw_exit_en_0_3 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_0_3>; };
+        cw_exit_en_0_4: cw_exit_en_0_4 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_0_4>; };
+        cw_exit_en_0_5: cw_exit_en_0_5 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_0_5>; };
+        cw_exit_en_0_6: cw_exit_en_0_6 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_0_6>; };
+        cw_exit_en_0_7: cw_exit_en_0_7 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_0_7>; };
+        cw_exit_en_0_8: cw_exit_en_0_8 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_0_8>; };
+        cw_exit_en_0_9: cw_exit_en_0_9 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_0_9>; };
+        cw_exit_en_0_10: cw_exit_en_0_10 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_0_10>; };
+        cw_exit_en_0_11: cw_exit_en_0_11 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_0_11>; };
+        cw_exit_en_1_0: cw_exit_en_1_0 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &kp TAB>; };
+        cw_exit_en_1_10: cw_exit_en_1_10 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_1_10>; };
+        cw_exit_en_1_11: cw_exit_en_1_11 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_1_11>; };
+        cw_exit_en_2_0: cw_exit_en_2_0 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_2_0>; };
+        cw_exit_en_2_11: cw_exit_en_2_11 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_2_11>; };
+        cw_exit_en_3_6: cw_exit_en_3_6 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_3_6>; };
+        cw_exit_en_3_7: cw_exit_en_3_7 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_3_7>; };
+        cw_exit_en_3_8: cw_exit_en_3_8 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_3_8>; };
+        cw_exit_en_3_10: cw_exit_en_3_10 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_3_10>; };
+        cw_exit_en_3_11: cw_exit_en_3_11 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_3_11>; };
+        cw_exit_en_3_12: cw_exit_en_3_12 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_3_12>; };
+        cw_exit_en_3_13: cw_exit_en_3_13 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &m_en_3_13>; };
+        cw_exit_en_4_4: cw_exit_en_4_4 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &kp SPACE>; };
+        cw_exit_en_4_5: cw_exit_en_4_5 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &kp RET>; };
+        cw_exit_en_4_7: cw_exit_en_4_7 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWEN &kp ESC>; };
+        bang_not_ru: bang_not_ru { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <20>; tap-ms = <25>; bindings = <&kp LS(N1) &kp EQUAL>; };
+        ru_us_60: ru_us_60 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <90>; tap-ms = <35>; bindings = <&macro_press &kp LALT &kp LSHFT>, <&macro_release &kp LSHFT &kp LALT>, <&macro_tap &kp LS(COMMA)>, <&macro_press &kp LALT &kp LSHFT>, <&macro_release &kp LSHFT &kp LALT>; };
+        arrow_ru: arrow_ru { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <90>; tap-ms = <35>; bindings = <&macro_tap &kp MINUS>, <&macro_press &kp LALT &kp LSHFT>, <&macro_release &kp LSHFT &kp LALT>, <&macro_tap &kp LS(DOT)>, <&macro_press &kp LALT &kp LSHFT>, <&macro_release &kp LSHFT &kp LALT>; };
+        ru_us_62: ru_us_62 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <90>; tap-ms = <35>; bindings = <&macro_press &kp LALT &kp LSHFT>, <&macro_release &kp LSHFT &kp LALT>, <&macro_tap &kp LS(DOT)>, <&macro_press &kp LALT &kp LSHFT>, <&macro_release &kp LSHFT &kp LALT>; };
+        ru_us_36: ru_us_36 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <90>; tap-ms = <35>; bindings = <&macro_press &kp LALT &kp LSHFT>, <&macro_release &kp LSHFT &kp LALT>, <&macro_tap &kp LS(N4)>, <&macro_press &kp LALT &kp LSHFT>, <&macro_release &kp LSHFT &kp LALT>; };
+        cw_exit_ru_0_0: cw_exit_ru_0_0 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWRU &m_ru_0_0>; };
+        cw_exit_ru_0_1: cw_exit_ru_0_1 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWRU &m_ru_0_1>; };
+        cw_exit_ru_0_3: cw_exit_ru_0_3 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWRU &m_ru_0_3>; };
+        cw_exit_ru_0_4: cw_exit_ru_0_4 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWRU &m_ru_0_4>; };
+        cw_exit_ru_0_5: cw_exit_ru_0_5 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWRU &m_ru_0_5>; };
+        cw_exit_ru_0_6: cw_exit_ru_0_6 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWRU &m_ru_0_6>; };
+        cw_exit_ru_0_7: cw_exit_ru_0_7 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWRU &m_ru_0_7>; };
+        cw_exit_ru_0_8: cw_exit_ru_0_8 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWRU &m_ru_0_8>; };
+        cw_exit_ru_0_9: cw_exit_ru_0_9 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWRU &m_ru_0_9>; };
+        cw_exit_ru_0_10: cw_exit_ru_0_10 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWRU &m_ru_0_10>; };
+        cw_exit_ru_0_11: cw_exit_ru_0_11 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWRU &m_ru_0_11>; };
+        cw_exit_ru_1_0: cw_exit_ru_1_0 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWRU &kp TAB>; };
+        cw_exit_ru_1_11: cw_exit_ru_1_11 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWRU &m_ru_1_11>; };
+        cw_exit_ru_3_6: cw_exit_ru_3_6 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWRU &m_ru_3_6>; };
+        cw_exit_ru_3_7: cw_exit_ru_3_7 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWRU &m_ru_3_7>; };
+        cw_exit_ru_3_13: cw_exit_ru_3_13 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWRU &m_ru_3_13>; };
+        cw_exit_ru_4_4: cw_exit_ru_4_4 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWRU &kp SPACE>; };
+        cw_exit_ru_4_5: cw_exit_ru_4_5 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWRU &kp RET>; };
+        cw_exit_ru_4_7: cw_exit_ru_4_7 { compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <0>; tap-ms = <25>; bindings = <&tog CWRU &kp ESC>; };
     };
+    conditional_layers { compatible = "zmk,conditional-layers"; num_nav_bluetooth { if-layers = <NUM NAV>; then-layer = <BT>; }; };
     keymap { compatible = "zmk,keymap";
-        en_layer { display-name = "EN - Enthium v15"; bindings = <
-            &bang_en  &question_en  &double_quote_en  &paren_lt_en  &paren_gt_en  &kp LS(MINUS)  &arrow_en  &comma_en  &period_en  &slash_en  &kp EQUAL  &kp LS(EQUAL)
-            &kp BSPC  &kp Q  &kp Y  &kp U  &kp O  &amp_caret  &kp X  &kp L  &kp D  &kp P  &kp Z  &star_pct
-            &kp B  &hml_short_gui 0 C  &hml LALT I  &hml_short_ctrl 0 E  &hml LSHFT A  &lt NUM LS(BSLH)  &lt NAV K  &hmr RSHFT H  &hmr_short_ctrl 0 T  &hmr RALT N  &hmr_short_gui 0 S  &kp W
-            &kp LC(BSPC)  &hash_at  &tilde_grave  &brace_lbkt  &brace_rbkt  &kp LS(N4)  &kp LS(SEMI)  &kp SEMI  &kp J  &kp M  &kp G  &kp F  &kp V  &kp SQT
-            &kp TAB  &to_ru  &kp RET  &sp_plain  &sl OSE  &kp R  &none  &kp ESC
+        en_layer { display-name = "Night"; bindings = <
+            &m_en_0_0  &m_en_0_1  &m_en_0_2  &m_en_0_3  &m_en_0_4  &m_en_0_5  &m_en_0_6  &m_en_0_7  &m_en_0_8  &m_en_0_9  &m_en_0_10  &m_en_0_11
+            &kp TAB  &kp B  &kp F  &kp L  &kp K  &kp Q  &kp P  &kp G  &kp O  &kp U  &m_en_1_10  &m_en_1_11
+            &m_en_2_0  &hm_lgui 0 N  &hm_lalt 0 S  &hm_lctrl 0 H  &hml LSHFT T  &lt NUM M  &lt NAV Y  &hmr RSHFT C  &hm_rctrl 0 A  &hm_ralt 0 E  &hm_rgui 0 I  &m_en_2_11
+            &kp BSPC  &kp X  &kp V  &kp J  &kp D  &kp Z  &m_en_3_6  &m_en_3_7  &m_en_3_8  &kp W  &m_en_3_10  &m_en_3_11  &m_en_3_12  &m_en_3_13
+            &tog CWEN  &to_ru  &kp R  &sl OSE  &kp SPACE  &kp RET  &kp LC(BSPC)  &kp ESC
         >; };
-        ru_layer { display-name = "RU - temporary Strannik"; bindings = <
-            &bang_ru  &kp LS(N7)  &kp LS(N2)  &paren_lt_ru  &paren_gt_ru  &kp LS(MINUS)  &arrow_ru  &comma_ru  &period_ru  &slash_ru  &kp EQUAL  &kp LS(EQUAL)
-            &kp BSPC  &kp M  &kp E  &kp F  &kp SEMI  &kp DOT  &kp O  &kp V  &kp P  &kp L  &kp U  &star_pct
-            &kp GRAVE  &hml_ru_gui 0 B  &hml LALT T  &hml_ru_ctrl 0 J  &hml LSHFT R  &lt NUM Z  &lt NAV K  &hmr RSHFT Y  &hmr_ru_ctrl 0 N  &hmr RALT C  &hmr_ru_gui 0 COMMA  &kp W
-            &kp LC(BSPC)  &kp RBKT  &kp SQT  &kp S  &kp G  &kp A  &kp LS(N6)  &kp LS(N4)  &kp Q  &kp H  &kp LBKT  &kp X  &kp I  &none
-            &kp TAB  &to_en  &kp RET  &sp_plain  &sl OSR  &kp D  &none  &kp ESC
+        ru_layer { display-name = "11100_FWL"; bindings = <
+            &m_ru_0_0  &m_ru_0_1  &m_ru_0_2  &m_ru_0_3  &m_ru_0_4  &m_ru_0_5  &m_ru_0_6  &m_ru_0_7  &m_ru_0_8  &m_ru_0_9  &m_ru_0_10  &m_ru_0_11
+            &kp TAB  &kp SEMI  &kp COMMA  &kp K  &kp A  &kp O  &kp M  &kp U  &kp F  &kp E  &kp DOT  &m_ru_1_11
+            &kp P  &hm_lgui 0 C  &hm_lalt 0 Y  &hm_lctrl 0 H  &hml LSHFT L  &lt NUM V  &lt NAV Z  &hmr RSHFT R  &hm_rctrl 0 T  &hm_ralt 0 B  &hm_rgui 0 J  &kp GRAVE
+            &kp BSPC  &kp I  &kp W  &kp Q  &kp D  &kp X  &m_ru_3_6  &m_ru_3_7  &kp LBKT  &kp G  &kp SQT  &kp S  &kp RBKT  &m_ru_3_13
+            &tog CWRU  &to_en  &kp N  &sl OSR  &kp SPACE  &kp RET  &kp LC(BSPC)  &kp ESC
         >; };
-        num_layer { display-name = "NUM"; bindings = <
-            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp N7  &kp N8  &kp N9  &trans  &trans
-            &trans  &trans  &trans  &trans  &trans  &trans  &kp N0  &kp N1  &kp N2  &kp N3  &trans  &trans
-            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp N4  &kp N5  &kp N6  &trans  &trans
-            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+        ose_layer { display-name = "Shift EN"; bindings = <
+            &bang_not_en  &kp LS(SQT)  &kp LS(MINUS)  &kp COMMA  &kp LS(COMMA)  &kp LS(SEMI)  &arrow_en  &kp LS(DOT)  &kp DOT  &kp BSLH  &kp EQUAL  &kp LS(N8)
+            &kp TAB  &kp LS(B)  &kp LS(F)  &kp LS(L)  &kp LS(K)  &kp LS(Q)  &kp LS(P)  &kp LS(G)  &kp LS(O)  &kp LS(U)  &kp LS(N6)  &kp LS(FSLH)
+            &kp LS(BSLH)  &hm_lgui 0 LS(N)  &hm_lalt 0 LS(S)  &hm_lctrl 0 LS(H)  &hml LSHFT LS(T)  &lt NUM LS(M)  &lt NAV LS(Y)  &hmr RSHFT LS(C)  &hm_rctrl 0 LS(A)  &hm_ralt 0 LS(E)  &hm_rgui 0 LS(I)  &kp GRAVE
+            &kp BSPC  &kp LS(X)  &kp LS(V)  &kp LS(J)  &kp LS(D)  &kp LS(Z)  &kp SEMI  &kp LS(EQUAL)  &kp SQT  &kp LS(W)  &kp LBKT  &kp RBKT  &kp LS(N2)  &kp LS(N5)
+            &tog CWEN  &to_ru  &kp LS(R)  &sl OSE  &sp_keep_en  &kp LS(RET)  &kp LC(BSPC)  &kp ESC
+        >; };
+        osr_layer { display-name = "Shift RU"; bindings = <
+            &bang_not_ru  &kp LS(N2)  &kp LS(MINUS)  &kp LS(FSLH)  &ru_us_60  &kp LS(N6)  &arrow_ru  &ru_us_62  &kp FSLH  &kp BSLH  &kp EQUAL  &kp LS(N8)
+            &kp TAB  &kp LS(SEMI)  &kp LS(COMMA)  &kp LS(K)  &kp LS(A)  &kp LS(O)  &kp LS(M)  &kp LS(U)  &kp LS(F)  &kp LS(E)  &kp LS(DOT)  &kp LS(N7)
+            &kp LS(P)  &hm_lgui 0 LS(C)  &hm_lalt 0 LS(Y)  &hm_lctrl 0 LS(H)  &hml LSHFT LS(L)  &lt NUM LS(V)  &lt NAV LS(Z)  &hmr RSHFT LS(R)  &hm_rctrl 0 LS(T)  &hm_ralt 0 LS(B)  &hm_rgui 0 LS(J)  &kp LS(GRAVE)
+            &kp BSPC  &kp LS(I)  &kp LS(W)  &kp LS(Q)  &kp LS(D)  &kp LS(X)  &kp LS(N4)  &kp LS(EQUAL)  &kp LS(LBKT)  &kp LS(G)  &kp LS(SQT)  &kp LS(S)  &kp LS(RBKT)  &kp LS(N5)
+            &tog CWRU  &to_en  &kp LS(N)  &sl OSR  &sp_keep_ru  &kp LS(RET)  &kp LC(BSPC)  &kp ESC
+        >; };
+        cwen_layer { display-name = "Caps Word EN"; bindings = <
+            &cw_exit_en_0_0  &cw_exit_en_0_1  &m_en_0_2  &cw_exit_en_0_3  &cw_exit_en_0_4  &cw_exit_en_0_5  &cw_exit_en_0_6  &cw_exit_en_0_7  &cw_exit_en_0_8  &cw_exit_en_0_9  &cw_exit_en_0_10  &cw_exit_en_0_11
+            &cw_exit_en_1_0  &kp LS(B)  &kp LS(F)  &kp LS(L)  &kp LS(K)  &kp LS(Q)  &kp LS(P)  &kp LS(G)  &kp LS(O)  &kp LS(U)  &cw_exit_en_1_10  &cw_exit_en_1_11
+            &cw_exit_en_2_0  &hm_lgui 0 LS(N)  &hm_lalt 0 LS(S)  &hm_lctrl 0 LS(H)  &hml LSHFT LS(T)  &lt NUM LS(M)  &lt NAV LS(Y)  &hmr RSHFT LS(C)  &hm_rctrl 0 LS(A)  &hm_ralt 0 LS(E)  &hm_rgui 0 LS(I)  &cw_exit_en_2_11
+            &kp BSPC  &kp LS(X)  &kp LS(V)  &kp LS(J)  &kp LS(D)  &kp LS(Z)  &cw_exit_en_3_6  &cw_exit_en_3_7  &cw_exit_en_3_8  &kp LS(W)  &cw_exit_en_3_10  &cw_exit_en_3_11  &cw_exit_en_3_12  &cw_exit_en_3_13
+            &tog CWEN  &to_ru  &kp LS(R)  &kp LSHFT  &cw_exit_en_4_4  &cw_exit_en_4_5  &kp LC(BSPC)  &cw_exit_en_4_7
+        >; };
+        cwru_layer { display-name = "Caps Word RU"; bindings = <
+            &cw_exit_ru_0_0  &cw_exit_ru_0_1  &m_ru_0_2  &cw_exit_ru_0_3  &cw_exit_ru_0_4  &cw_exit_ru_0_5  &cw_exit_ru_0_6  &cw_exit_ru_0_7  &cw_exit_ru_0_8  &cw_exit_ru_0_9  &cw_exit_ru_0_10  &cw_exit_ru_0_11
+            &cw_exit_ru_1_0  &kp LS(SEMI)  &kp LS(COMMA)  &kp LS(K)  &kp LS(A)  &kp LS(O)  &kp LS(M)  &kp LS(U)  &kp LS(F)  &kp LS(E)  &kp LS(DOT)  &cw_exit_ru_1_11
+            &kp LS(P)  &hm_lgui 0 LS(C)  &hm_lalt 0 LS(Y)  &hm_lctrl 0 LS(H)  &hml LSHFT LS(L)  &lt NUM LS(V)  &lt NAV LS(Z)  &hmr RSHFT LS(R)  &hm_rctrl 0 LS(T)  &hm_ralt 0 LS(B)  &hm_rgui 0 LS(J)  &kp LS(GRAVE)
+            &kp BSPC  &kp LS(I)  &kp LS(W)  &kp LS(Q)  &kp LS(D)  &kp LS(X)  &cw_exit_ru_3_6  &cw_exit_ru_3_7  &kp LS(LBKT)  &kp LS(G)  &kp LS(SQT)  &kp LS(S)  &kp LS(RBKT)  &cw_exit_ru_3_13
+            &tog CWRU  &to_en  &kp LS(N)  &kp LSHFT  &cw_exit_ru_4_4  &cw_exit_ru_4_5  &kp LC(BSPC)  &cw_exit_ru_4_7
+        >; };
+        short_lgui_layer { display-name = "SHORT"; bindings = <
+            &kp LS(N1)  &kp LS(SQT)  &kp LS(MINUS)  &kp COMMA  &kp LS(N9)  &kp LS(SEMI)  &kp MINUS  &kp LS(N0)  &kp DOT  &kp FSLH  &kp EQUAL  &kp LS(N8)
+            &kp TAB  &kp B  &kp F  &kp L  &kp K  &kp Q  &kp P  &kp G  &kp O  &kp U  &kp LS(N7)  &kp LS(FSLH)
+            &kp BSLH  &hm_lgui 0 N  &hm_lalt 0 S  &hm_lctrl 0 H  &hml LSHFT T  &lt NUM M  &lt NAV Y  &hmr RSHFT C  &hm_rctrl 0 A  &hm_ralt 0 E  &hm_rgui 0 I  &kp GRAVE
+            &kp BSPC  &kp X  &kp V  &kp J  &kp D  &kp Z  &kp SEMI  &kp LS(EQUAL)  &kp SQT  &kp W  &kp LBKT  &kp RBKT  &kp LS(N3)  &kp LS(N4)
+            &trans  &trans  &kp R  &sk LSHFT  &kp SPACE  &kp RET  &kp LC(BSPC)  &kp ESC
+        >; };
+        short_lalt_layer { display-name = "SHORT"; bindings = <
+            &kp LS(N1)  &kp LS(SQT)  &kp LS(MINUS)  &kp COMMA  &kp LS(N9)  &kp LS(SEMI)  &kp MINUS  &kp LS(N0)  &kp DOT  &kp FSLH  &kp EQUAL  &kp LS(N8)
+            &kp TAB  &kp B  &kp F  &kp L  &kp K  &kp Q  &kp P  &kp G  &kp O  &kp U  &kp LS(N7)  &kp LS(FSLH)
+            &kp BSLH  &hm_lgui 0 N  &hm_lalt 0 S  &hm_lctrl 0 H  &hml LSHFT T  &lt NUM M  &lt NAV Y  &hmr RSHFT C  &hm_rctrl 0 A  &hm_ralt 0 E  &hm_rgui 0 I  &kp GRAVE
+            &kp BSPC  &kp X  &kp V  &kp J  &kp D  &kp Z  &kp SEMI  &kp LS(EQUAL)  &kp SQT  &kp W  &kp LBKT  &kp RBKT  &kp LS(N3)  &kp LS(N4)
+            &trans  &trans  &kp R  &sk LSHFT  &kp SPACE  &kp RET  &kp LC(BSPC)  &kp ESC
+        >; };
+        short_lctrl_layer { display-name = "SHORT"; bindings = <
+            &kp LS(N1)  &kp LS(SQT)  &kp LS(MINUS)  &kp COMMA  &kp LS(N9)  &kp LS(SEMI)  &kp MINUS  &kp LS(N0)  &kp DOT  &kp FSLH  &kp EQUAL  &kp LS(N8)
+            &kp TAB  &kp B  &kp F  &kp L  &kp K  &kp Q  &kp P  &kp G  &kp O  &kp U  &kp LS(N7)  &kp LS(FSLH)
+            &kp BSLH  &hm_lgui 0 N  &hm_lalt 0 S  &hm_lctrl 0 H  &hml LSHFT T  &lt NUM M  &lt NAV Y  &hmr RSHFT C  &hm_rctrl 0 A  &hm_ralt 0 E  &hm_rgui 0 I  &kp GRAVE
+            &kp BSPC  &kp X  &kp V  &kp J  &kp D  &kp Z  &kp SEMI  &kp LS(EQUAL)  &kp SQT  &kp W  &kp LBKT  &kp RBKT  &kp LS(N3)  &kp LS(N4)
+            &trans  &trans  &kp R  &sk LSHFT  &kp SPACE  &kp RET  &kp LC(BSPC)  &kp ESC
+        >; };
+        short_rctrl_layer { display-name = "SHORT"; bindings = <
+            &kp LS(N1)  &kp LS(SQT)  &kp LS(MINUS)  &kp COMMA  &kp LS(N9)  &kp LS(SEMI)  &kp MINUS  &kp LS(N0)  &kp DOT  &kp FSLH  &kp EQUAL  &kp LS(N8)
+            &kp TAB  &kp B  &kp F  &kp L  &kp K  &kp Q  &kp P  &kp G  &kp O  &kp U  &kp LS(N7)  &kp LS(FSLH)
+            &kp BSLH  &hm_lgui 0 N  &hm_lalt 0 S  &hm_lctrl 0 H  &hml LSHFT T  &lt NUM M  &lt NAV Y  &hmr RSHFT C  &hm_rctrl 0 A  &hm_ralt 0 E  &hm_rgui 0 I  &kp GRAVE
+            &kp BSPC  &kp X  &kp V  &kp J  &kp D  &kp Z  &kp SEMI  &kp LS(EQUAL)  &kp SQT  &kp W  &kp LBKT  &kp RBKT  &kp LS(N3)  &kp LS(N4)
+            &trans  &trans  &kp R  &sk LSHFT  &kp SPACE  &kp RET  &kp LC(BSPC)  &kp ESC
+        >; };
+        short_ralt_layer { display-name = "SHORT"; bindings = <
+            &kp LS(N1)  &kp LS(SQT)  &kp LS(MINUS)  &kp COMMA  &kp LS(N9)  &kp LS(SEMI)  &kp MINUS  &kp LS(N0)  &kp DOT  &kp FSLH  &kp EQUAL  &kp LS(N8)
+            &kp TAB  &kp B  &kp F  &kp L  &kp K  &kp Q  &kp P  &kp G  &kp O  &kp U  &kp LS(N7)  &kp LS(FSLH)
+            &kp BSLH  &hm_lgui 0 N  &hm_lalt 0 S  &hm_lctrl 0 H  &hml LSHFT T  &lt NUM M  &lt NAV Y  &hmr RSHFT C  &hm_rctrl 0 A  &hm_ralt 0 E  &hm_rgui 0 I  &kp GRAVE
+            &kp BSPC  &kp X  &kp V  &kp J  &kp D  &kp Z  &kp SEMI  &kp LS(EQUAL)  &kp SQT  &kp W  &kp LBKT  &kp RBKT  &kp LS(N3)  &kp LS(N4)
+            &trans  &trans  &kp R  &sk LSHFT  &kp SPACE  &kp RET  &kp LC(BSPC)  &kp ESC
+        >; };
+        short_rgui_layer { display-name = "SHORT"; bindings = <
+            &kp LS(N1)  &kp LS(SQT)  &kp LS(MINUS)  &kp COMMA  &kp LS(N9)  &kp LS(SEMI)  &kp MINUS  &kp LS(N0)  &kp DOT  &kp FSLH  &kp EQUAL  &kp LS(N8)
+            &kp TAB  &kp B  &kp F  &kp L  &kp K  &kp Q  &kp P  &kp G  &kp O  &kp U  &kp LS(N7)  &kp LS(FSLH)
+            &kp BSLH  &hm_lgui 0 N  &hm_lalt 0 S  &hm_lctrl 0 H  &hml LSHFT T  &lt NUM M  &lt NAV Y  &hmr RSHFT C  &hm_rctrl 0 A  &hm_ralt 0 E  &hm_rgui 0 I  &kp GRAVE
+            &kp BSPC  &kp X  &kp V  &kp J  &kp D  &kp Z  &kp SEMI  &kp LS(EQUAL)  &kp SQT  &kp W  &kp LBKT  &kp RBKT  &kp LS(N3)  &kp LS(N4)
+            &trans  &trans  &kp R  &sk LSHFT  &kp SPACE  &kp RET  &kp LC(BSPC)  &kp ESC
         >; };
         nav_layer { display-name = "NAV"; bindings = <
             &kp F12  &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &kp F11
@@ -170,33 +233,26 @@
             &tog NAV  &kp LC(LEFT)  &kp LC(DOWN)  &kp LC(UP)  &kp LC(RIGHT)  &trans  &trans  &tog GAME  &trans  &trans  &trans  &trans  &trans  &trans
             &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
         >; };
-        short_layer { display-name = "SHORT - plain Latin"; bindings = <
+        num_layer { display-name = "NUM"; bindings = <
             &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-            &trans  &kp Q  &kp Y  &kp U  &kp O  &trans  &kp X  &kp L  &kp D  &kp P  &kp Z  &trans
-            &kp B  &hml_short_gui 0 C  &hml LALT I  &hml_short_ctrl 0 E  &hml LSHFT A  &trans  &lt NAV K  &hmr RSHFT H  &hmr_short_ctrl 0 T  &hmr RALT N  &hmr_short_gui 0 S  &kp W
-            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp J  &kp M  &kp G  &kp F  &kp V  &trans
-            &trans  &trans  &trans  &trans  &trans  &kp R  &trans  &trans
+            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp N7  &kp N8  &kp N9  &trans  &trans
+            &trans  &trans  &trans  &trans  &trans  &trans  &kp N0  &kp N1  &kp N2  &kp N3  &trans  &trans
+            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp N4  &kp N5  &kp N6  &trans  &trans
+            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
         >; };
-        game_layer { display-name = "GAME - QWERTY"; bindings = <
+        game_layer { display-name = "GAME"; bindings = <
             &kp GRAVE  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &kp MINUS
             &kp TAB  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &kp LBKT
             &kp LSHFT  &kp A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &kp SEMI  &kp SQT
             &kp LCTRL  &kp Z  &kp X  &kp C  &kp V  &kp B  &kp LALT  &tog GAME  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp RBKT
             &none  &none  &none  &kp SPACE  &kp RET  &none  &none  &kp ESC
         >; };
-        ose_layer { display-name = "OS Shift EN"; bindings = <
-            &bang_not_en  &kp LS(FSLH)  &kp LS(SQT)  &kp LS(COMMA)  &kp LS(DOT)  &kp LS(MINUS)  &arrow_macro_en  &kp COMMA  &kp DOT  &kp BSLH  &kp LS(EQUAL)  &kp LS(EQUAL)
-            &kp BSPC  &kp LS(Q)  &kp LS(Y)  &kp LS(U)  &kp LS(O)  &kp LS(N6)  &kp LS(X)  &kp LS(L)  &kp LS(D)  &kp LS(P)  &kp LS(Z)  &kp LS(N5)
-            &kp LS(B)  &hml_short_gui 0 LS(C)  &hml LALT LS(I)  &hml_short_ctrl 0 LS(E)  &hml LSHFT LS(A)  &lt NUM LS(BSLH)  &lt NAV LS(K)  &hmr RSHFT LS(H)  &hmr_short_ctrl 0 LS(T)  &hmr RALT LS(N)  &hmr_short_gui 0 LS(S)  &kp LS(W)
-            &kp LC(BSPC)  &kp LS(N2)  &kp GRAVE  &kp LBKT  &kp RBKT  &kp LS(N4)  &kp LS(SEMI)  &kp SEMI  &kp LS(J)  &kp LS(M)  &kp LS(G)  &kp LS(F)  &kp LS(V)  &kp LS(SQT)
-            &kp TAB  &to_ru  &kp LS(RET)  &sp_keep_en  &sl OSE  &kp LS(R)  &none  &kp ESC
-        >; };
-        osr_layer { display-name = "OS Shift RU"; bindings = <
-            &bang_not_ru  &kp LS(N7)  &kp LS(N2)  &us_lt  &us_gt  &kp LS(MINUS)  &arrow_macro_ru  &kp LS(FSLH)  &kp FSLH  &kp BSLH  &kp LS(EQUAL)  &kp LS(EQUAL)
-            &kp BSPC  &kp LS(M)  &kp LS(E)  &kp LS(F)  &kp LS(SEMI)  &kp LS(DOT)  &kp LS(O)  &kp LS(V)  &kp LS(P)  &kp LS(L)  &kp LS(U)  &kp LS(N5)
-            &kp LS(GRAVE)  &hml_ru_gui 0 LS(B)  &hml LALT LS(T)  &hml_ru_ctrl 0 LS(J)  &hml LSHFT LS(R)  &lt NUM Z  &lt NAV LS(K)  &hmr RSHFT LS(Y)  &hmr_ru_ctrl 0 LS(N)  &hmr RALT LS(C)  &hmr_ru_gui 0 LS(COMMA)  &kp LS(W)
-            &kp LC(BSPC)  &kp LS(RBKT)  &kp LS(SQT)  &kp LS(S)  &kp LS(G)  &kp LS(A)  &kp LS(N6)  &kp LS(N4)  &kp LS(Q)  &kp LS(H)  &kp LS(LBKT)  &kp LS(X)  &kp LS(I)  &none
-            &kp TAB  &to_en  &kp LS(RET)  &sp_keep_ru  &sl OSR  &kp LS(D)  &none  &kp ESC
+        bt_layer { display-name = "BT"; bindings = <
+            &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &none  &none  &none  &bt BT_PRV  &bt BT_NXT  &none  &bt BT_CLR
+            &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+            &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+            &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+            &none  &none  &none  &none  &none  &none  &none  &none
         >; };
     };
 };
